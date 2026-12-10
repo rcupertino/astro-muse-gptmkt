@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Services from "../components/Services.astro";
+import Diagnostic from "../components/Diagnostic.astro";
+import GoogleFeature from "../components/GoogleFeature.astro";
+import ServiceDetails from "../components/ServiceDetails.astro";
+import Faq from "../components/Faq.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout>
+  <Header />
+  <main id="conteudo">
+    <div id="topo"></div>
+    <Hero />
+    <Services />
+    <Diagnostic />
+    <GoogleFeature />
+    <ServiceDetails />
+    <Faq />
+    <FinalCta />
+  </main>
+  <Footer />
+</BaseLayout>

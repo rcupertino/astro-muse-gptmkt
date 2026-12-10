@@ -1,0 +1,26 @@
+---
+import { site, whatsappLink } from "../data/site";
+---
+
+<section class="final" id="contato">
+  <div class="wrap">
+    <h2>Pronto para sua empresa ser encontrada em Belo Horizonte?</h2>
+    <p>
+      Chame a GPT no WhatsApp e peça o diagnóstico gratuito do Perfil da Empresa no Google. É o
+      primeiro passo para transformar buscas na sua região em clientes.
+    </p>
+    <a
+      class="btn btn-orange"
+      href={whatsappLink(
+        "Olá! Quero o diagnóstico gratuito do Perfil da Empresa da minha empresa no Google.",
+      )}
+      target="_blank"
+      rel="noopener"
+    >
+      Pedir meu diagnóstico gratuito
+    </a>
+    <div class="phone">
+      WhatsApp: <a href={whatsappLink()} target="_blank" rel="noopener">{site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

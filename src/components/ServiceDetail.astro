@@ -1,0 +1,58 @@
+---
+import { assetPath, whatsappLink, type Service } from "../data/site";
+
+interface Props {
+  service: Service;
+  first?: boolean;
+}
+
+const { service, first = false } = Astro.props;
+---
+
+<section
+  class:list={["detail", { flip: service.flip }]}
+  id={service.id}
+  style={first ? "padding-top:36px" : undefined}
+>
+  <div class="wrap detail-grid">
+    <div class="detail-txt">
+      <span class="num">{service.number}</span><span class="cat">{service.category}</span>
+      <h3>{service.detailTitle}</h3>
+      <p>{service.detailIntro}</p>
+      <ul>
+        {service.bullets.map((bullet) => <li>{bullet}</li>)}
+      </ul>
+      <a
+        class:list={["btn", service.buttonClass]}
+        href={whatsappLink(service.ctaMessage)}
+        target="_blank"
+        rel="noopener"
+      >
+        {service.ctaLabel}
+      </a>
+    </div>
+    {
+      service.panorama ? (
+        <div class="pano-wrap">
+          <img
+            class="pano-fallback"
+            src={assetPath(service.image)}
+            alt={service.imageAlt}
+            loading="lazy"
+          />
+          <div
+            class="pano-viewer"
+            id="pano360"
+            role="img"
+            aria-label="Tour virtual em 360 graus pelo interior de um café amplo e iluminado. Arraste para olhar ao redor."
+          />
+          <span class="pano-hint" id="pano-hint">
+            360° · Arraste para olhar ao redor
+          </span>
+        </div>
+      ) : (
+        <img src={assetPath(service.image)} alt={service.imageAlt} loading="lazy" />
+      )
+    }
+  </div>
+</section>

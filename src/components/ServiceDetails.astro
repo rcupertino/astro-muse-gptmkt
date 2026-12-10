@@ -1,0 +1,21 @@
+---
+import { services } from "../data/site";
+import ServiceDetail from "./ServiceDetail.astro";
+---
+
+<div class="details-wrap">
+  <div class="wrap intro">
+    <span class="kicker"></span>
+    <h2>Cada serviço em detalhes</h2>
+    <p>
+      Entenda o que cada frente entrega e chame a GPT no WhatsApp para conversar sobre a sua
+      empresa. Os valores são apresentados na conversa, de acordo com o que o seu negócio
+      precisa.
+    </p>
+  </div>
+  {services.map((service, index) => <ServiceDetail service={service} first={index === 0} />)}
+</div>
+
+<script>
+  import "../scripts/panorama.ts";
+</script>

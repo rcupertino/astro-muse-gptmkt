@@ -1,0 +1,31 @@
+---
+---
+
+<section class="diag" id="diagnostico">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"></span>
+      <h2>Diagnóstico: quais serviços a sua empresa precisa agora?</h2>
+      <p>
+        Responda uma pergunta por vez. São seis perguntas sobre o momento da sua empresa e leva
+        menos de um minuto. No final, você vê quais serviços são <strong>essenciais agora</strong>,
+        quais são recomendados e quais já estão em dia, e pode enviar o resultado direto para a
+        GPT no WhatsApp.
+      </p>
+    </div>
+    <div class="quiz" id="quiz" aria-live="polite">
+      <div class="quiz-top">
+        <span id="quiz-step">PERGUNTA 1 DE 6</span>
+        <div class="progress"><i id="quiz-bar"></i></div>
+      </div>
+      <div id="quiz-body"></div>
+      <noscript>
+        <p>Ative o JavaScript para responder ao diagnóstico ou chame a GPT direto no WhatsApp.</p>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/diagnostic.ts";
+</script>

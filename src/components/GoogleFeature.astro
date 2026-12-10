@@ -1,0 +1,52 @@
+---
+import { assetPath, whatsappLink } from "../data/site";
+
+const checks = [
+  "Informações corrigidas e completas: contato, horários, categorias, serviços e produtos",
+  "Fotos organizadas e publicadas com regularidade",
+  "Publicações frequentes e avaliações respondidas",
+  "Tour em 360 graus publicado no Google Street View",
+  "Site conectado ao perfil para divulgar a empresa e crescer no Google",
+];
+---
+
+<section class="feature" id="google">
+  <div class="wrap feature-grid">
+    <img
+      src={assetPath("/assets/google-destaque.jpg")}
+      alt="Mãos segurando um celular com o mapa da região, pin de localização e ícones de lojas"
+      width="1600"
+      height="900"
+      loading="lazy"
+    />
+    <div>
+      <span class="kicker" style="background:var(--cyan)"></span>
+      <h2>O serviço principal: seu perfil no Google trabalhando por você</h2>
+      <p>
+        Quando alguém procura pelo que você vende em Belo Horizonte, o Perfil da Empresa no
+        Google é a vitrine que aparece primeiro, na busca e no Maps. A GPT deixa essa vitrine
+        completa e ativa para transformar busca em ligação, rota e visita.
+      </p>
+      <ul class="checks">
+        {
+          checks.map((check, index) => (
+            <li>
+              <span class:list={["dot", index % 2 === 0 ? "o" : "c"]}>✓</span>
+              {check}
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        class="btn btn-cyan"
+        href={whatsappLink(
+          "Olá! Quero um diagnóstico gratuito do Perfil da Empresa da minha empresa no Google.",
+        )}
+        target="_blank"
+        rel="noopener"
+      >
+        Pedir um diagnóstico do meu perfil
+      </a>
+    </div>
+  </div>
+</section>

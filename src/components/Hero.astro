@@ -1,0 +1,46 @@
+---
+import { assetPath, whatsappLink } from "../data/site";
+---
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="mark" aria-hidden="true"><span></span></div>
+      <h1>
+        Agência de <span class="o">Marketing</span> <span class="c">Digital</span> em Belo
+        Horizonte
+      </h1>
+      <p class="lead">
+        A GPT cuida da presença da sua empresa no Google e nas redes sociais para que clientes
+        da sua região encontrem você primeiro.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-orange" href="#diagnostico">Descobrir o que minha empresa precisa</a>
+        <a
+          class="btn btn-ghost"
+          href={whatsappLink(
+            "Olá! Quero falar com a GPT Marketing Digital sobre a presença digital da minha empresa.",
+          )}
+          target="_blank"
+          rel="noopener"
+        >
+          Falar direto com a GPT
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><strong>Atendimento</strong> em Belo Horizonte e região</span>
+        <span><strong>Diagnóstico gratuito</strong> do perfil no Google</span>
+      </div>
+    </div>
+    <div class="hero-fig">
+      <img
+        src={assetPath("/assets/hero.webp")}
+        alt="Comerciante sorrindo ao olhar o celular atrás do balcão da sua loja"
+        width="1080"
+        height="720"
+        fetchpriority="high"
+      />
+      <div class="hero-tag">Seu negócio encontrado por quem já está procurando</div>
+    </div>
+  </div>
+</div>

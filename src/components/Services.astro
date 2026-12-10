@@ -1,0 +1,36 @@
+---
+import { services } from "../data/site";
+---
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker"></span>
+      <h2>O que a GPT faz pela sua empresa</h2>
+      <p>
+        Do Google às redes sociais, a GPT organiza tudo o que a sua marca precisa para ser
+        encontrada, lembrada e escolhida pelos clientes.
+      </p>
+    </div>
+    <div class="svc-list">
+      {
+        services.map((service) => (
+          <div class="svc-row">
+            <div class="svc-num">{service.number}</div>
+            <div class="svc-ico" aria-hidden="true" set:html={service.icon} />
+            <h3>{service.overviewTitle}</h3>
+            <p>
+              {service.overviewBefore}
+              <strong>{service.overviewStrong}</strong>
+              {service.overviewAfter}
+              <br />
+              <a class="more" href={`#${service.id}`}>
+                Ver detalhes ↓
+              </a>
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
