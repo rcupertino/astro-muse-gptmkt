@@ -4,6 +4,8 @@ export const site = {
   description:
     "GPT Marketing Digital em Belo Horizonte. Perfil da Empresa no Google, fotos 360 com tour virtual, sites, tráfego pago, identidade visual e design para redes sociais.",
   city: "Belo Horizonte",
+  domain: "gptmarketingdigital.com.br",
+  url: "https://gptmarketingdigital.com.br",
   phoneDisplay: "(31) 98271-6894",
   whatsappNumber: "5531982716894",
 };

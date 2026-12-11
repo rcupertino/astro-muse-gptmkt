@@ -6,13 +6,17 @@ import { assetPath, site } from "../data/site";
 interface Props {
   title?: string;
   description?: string;
+  tour360?: boolean;
 }
 
-const { title = site.title, description = site.description } = Astro.props;
+const { title = site.title, description = site.description, tour360 = false } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const socialImageUrl = new URL(assetPath("/assets/hero.webp"), Astro.site ?? site.url);
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.name,
+  url: site.url,
   description,
   telephone: "+55 31 98271-6894",
   areaServed: {
@@ -36,12 +40,14 @@ const structuredData = {
     <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#0b0b0d" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={assetPath("/assets/hero.webp")} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={assetPath("/favicon.svg")} />
     <title>{title}</title>
@@ -51,16 +57,20 @@ const structuredData = {
       href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
-    />
+    {tour360 && (
+      <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css"
+      />
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <slot />
     <WhatsAppFloat />
-    <script is:inline src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    {tour360 && (
+      <script is:inline src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+    )}
   </body>
 </html>

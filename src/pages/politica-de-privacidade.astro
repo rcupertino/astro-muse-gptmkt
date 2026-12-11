@@ -1,0 +1,206 @@
+---
+import PolicyPage from "../components/PolicyPage.astro";
+import { site, whatsappLink } from "../data/site";
+---
+
+<PolicyPage
+  title="Política de Privacidade"
+  description="Como a GPT Marketing Digital trata dados pessoais de quem visita gptmarketingdigital.com.br, faz o diagnóstico e conversa pelo WhatsApp."
+  intro="Esta política explica, em linguagem simples, quais dados pessoais podem ser tratados quando você visita gptmarketingdigital.com.br, responde ao diagnóstico ou conversa com a GPT Marketing Digital pelo WhatsApp. O tratamento segue a Lei Geral de Proteção de Dados Pessoais, a LGPD, Lei nº 13.709/2018."
+  relatedHref="/politica-de-cookies/"
+  relatedLabel="Ver a Política de Cookies"
+>
+  <nav class="legal-toc" aria-label="Índice da Política de Privacidade">
+    <a href="#responsavel">Responsável</a>
+    <a href="#dados">Dados tratados</a>
+    <a href="#finalidades">Finalidades</a>
+    <a href="#compartilhamento">Compartilhamento</a>
+    <a href="#retencao">Prazo de guarda</a>
+    <a href="#direitos">Seus direitos</a>
+  </nav>
+
+  <section id="responsavel">
+    <h2>1. Quem é responsável pelos dados</h2>
+    <p>
+      A <strong>{site.name}</strong>, que atende empresas em Belo Horizonte e região, é a
+      controladora dos dados pessoais tratados a partir deste site e dos atendimentos iniciados
+      por ele.
+    </p>
+    <p>
+      Para falar sobre privacidade ou exercer um direito previsto na LGPD, chame a GPT no
+      WhatsApp pelo número{" "}
+      <a href={whatsappLink()} target="_blank" rel="noopener">{site.phoneDisplay}</a>. Esse é o
+      canal público de contato da empresa neste site.
+    </p>
+  </section>
+
+  <section id="dados">
+    <h2>2. Quais dados podem ser tratados</h2>
+    <h3>Dados que você envia pelo WhatsApp</h3>
+    <p>
+      Os botões do site abrem uma conversa no WhatsApp. Se você enviar a mensagem, a GPT pode
+      receber seu nome e número de telefone conforme aparecem na sua conta, além do conteúdo que
+      você escrever. Isso pode incluir nome da empresa, bairro, serviço de interesse, informações
+      sobre o Perfil da Empresa no Google e outros dados que você decidir compartilhar para
+      receber atendimento ou uma proposta.
+    </p>
+    <h3>Respostas do diagnóstico</h3>
+    <p>
+      O diagnóstico tem seis perguntas sobre presença digital. As respostas ficam somente na
+      memória temporária do seu navegador enquanto a página está aberta. O site não salva essas
+      respostas em banco de dados próprio, não grava as respostas em cookies e não as envia para
+      a GPT automaticamente.
+    </p>
+    <p>
+      Ao final, o diagnóstico monta uma mensagem com as respostas e o resultado. Essa mensagem só
+      chega à GPT se você tocar no botão de envio e confirmar o envio dentro do WhatsApp. Você
+      pode revisar e alterar o texto antes de enviar.
+    </p>
+    <h3>Dados técnicos de navegação</h3>
+    <p>
+      Como acontece em qualquer site, o provedor de hospedagem e os serviços que entregam
+      arquivos da página podem registrar dados técnicos necessários ao funcionamento e à
+      segurança, como endereço IP, data e horário do acesso, página solicitada, navegador,
+      sistema operacional e tipo de aparelho.
+    </p>
+    <p>
+      Este site carrega fontes do Google Fonts e a biblioteca Pannellum por meio da rede jsDelivr
+      para exibir o tour virtual. Ao buscar esses arquivos, seu navegador se conecta aos
+      servidores dessas empresas, que podem receber dados técnicos da conexão e tratar esses
+      dados conforme as políticas próprias de cada uma.
+    </p>
+    <h3>O que o site não coleta</h3>
+    <p>
+      Na configuração atual, o site não tem cadastro, login, loja, pagamento, newsletter nem
+      formulário que grave dados em servidor próprio. Também não usa ferramentas de análise de
+      visitas, pixels de publicidade ou cookies próprios de medição e marketing. A
+      <a href="/politica-de-cookies/">Política de Cookies</a> explica esse ponto com mais
+      detalhes.
+    </p>
+    <p>
+      A GPT não pede senha, dados bancários ou documentos pessoais pelo site. Não envie esse tipo
+      de informação em uma conversa iniciada pelos botões da página.
+    </p>
+  </section>
+
+  <section id="finalidades">
+    <h2>3. Para que os dados são usados</h2>
+    <ul>
+      <li>Responder ao seu contato e entender o serviço que você procura.</li>
+      <li>Analisar o resultado do diagnóstico que você decidir enviar e preparar uma orientação ou proposta.</li>
+      <li>Prestar, acompanhar e dar suporte aos serviços contratados.</li>
+      <li>Manter o histórico do atendimento e evitar pedidos repetidos de informações.</li>
+      <li>Proteger o site e os canais de atendimento contra abuso, fraude e acessos indevidos.</li>
+      <li>Cumprir obrigações legais, fiscais e regulatórias quando elas se aplicarem.</li>
+    </ul>
+    <h3>Bases legais</h3>
+    <p>
+      Conforme o caso, o tratamento pode se apoiar em procedimentos preliminares ligados a um
+      possível contrato, na execução de um contrato, no legítimo interesse para atendimento e
+      segurança, no cumprimento de obrigação legal e no consentimento quando a lei exigir essa
+      base. Quando o tratamento depender do seu consentimento, você poderá revogá-lo pelos
+      canais indicados nesta política, sem afetar tratamentos realizados antes da revogação.
+    </p>
+  </section>
+
+  <section id="compartilhamento">
+    <h2>4. Com quem os dados podem ser compartilhados</h2>
+    <p>A GPT não vende dados pessoais. O compartilhamento fica limitado ao necessário para operar o site e atender você:</p>
+    <ul>
+      <li>
+        <strong>Meta e WhatsApp:</strong> quando você abre ou envia uma conversa, o atendimento
+        acontece dentro da plataforma do WhatsApp, sujeita aos termos e às políticas da Meta.
+      </li>
+      <li>
+        <strong>Google:</strong> o Google Fonts entrega as fontes usadas na página e pode
+        receber dados técnicos da conexão do seu navegador.
+      </li>
+      <li>
+        <strong>jsDelivr:</strong> essa rede entrega os arquivos da biblioteca Pannellum, usada
+        no tour virtual, e pode receber dados técnicos da conexão.
+      </li>
+      <li>
+        <strong>Hospedagem e infraestrutura:</strong> provedores responsáveis por publicar o
+        site, entregar as páginas e manter registros técnicos de segurança.
+      </li>
+      <li>
+        <strong>Autoridades e obrigações legais:</strong> quando houver exigência legal, ordem
+        de autoridade competente ou necessidade de proteger direitos da GPT e de terceiros.
+      </li>
+    </ul>
+    <p>
+      Alguns desses prestadores podem processar dados em servidores fora do Brasil. Nesses casos,
+      o tratamento segue as regras da LGPD para transferência internacional e as salvaguardas
+      adotadas por cada prestador.
+    </p>
+  </section>
+
+  <section id="retencao">
+    <h2>5. Por quanto tempo os dados ficam guardados</h2>
+    <p>
+      As respostas do diagnóstico não ficam guardadas pelo site. Se você enviar o resultado pelo
+      WhatsApp, a mensagem passa a fazer parte da conversa de atendimento.
+    </p>
+    <p>
+      Conversas e dados de atendimento são mantidos pelo tempo necessário para responder ao
+      contato, prestar o serviço contratado, cumprir obrigações legais e resguardar direitos.
+      Depois desse período, os dados são excluídos ou anonimizados quando isso for possível.
+      Registros técnicos de hospedagem e de serviços externos seguem os prazos definidos por
+      cada prestador.
+    </p>
+  </section>
+
+  <section id="direitos">
+    <h2>6. Seus direitos</h2>
+    <p>Nos termos do artigo 18 da LGPD, você pode solicitar, conforme o caso:</p>
+    <ul>
+      <li>Confirmação de que a GPT trata dados pessoais seus.</li>
+      <li>Acesso aos dados tratados.</li>
+      <li>Correção de dados incompletos, inexatos ou desatualizados.</li>
+      <li>Anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei.</li>
+      <li>Portabilidade dos dados, observadas as regras da autoridade nacional e os segredos comerciais.</li>
+      <li>Informação sobre compartilhamentos realizados.</li>
+      <li>Revogação do consentimento, quando ele for a base do tratamento.</li>
+      <li>Oposição a tratamento realizado com base em legítimo interesse, quando houver fundamento legal.</li>
+    </ul>
+    <p>
+      Para fazer um pedido, chame a GPT no WhatsApp pelo número{" "}
+      <a href={whatsappLink()} target="_blank" rel="noopener">{site.phoneDisplay}</a> e diga que
+      o assunto é privacidade e dados pessoais. Para proteger você contra pedidos feitos por
+      outra pessoa, a GPT pode confirmar sua identidade antes de entregar ou excluir dados.
+    </p>
+  </section>
+
+  <section>
+    <h2>7. Segurança</h2>
+    <p>
+      O site foi construído para funcionar com conexão criptografada por HTTPS no domínio
+      gptmarketingdigital.com.br. O acesso às conversas e às informações de atendimento deve
+      ficar restrito às pessoas que precisam delas para trabalhar.
+    </p>
+    <p>
+      Nenhum sistema conectado à internet é totalmente livre de risco. Se você perceber uma
+      mensagem suspeita em nome da GPT ou um uso indevido dos seus dados, avise pelo WhatsApp
+      oficial indicado nesta página.
+    </p>
+  </section>
+
+  <section>
+    <h2>8. Crianças e adolescentes</h2>
+    <p>
+      O site e os serviços da GPT são voltados a empresas e a pessoas adultas responsáveis por
+      negócios. A GPT não busca coletar dados de crianças e adolescentes por esta página. Se um
+      responsável identificar esse tipo de envio, pode pedir a exclusão pelo canal de contato.
+    </p>
+  </section>
+
+  <section>
+    <h2>9. Mudanças nesta política</h2>
+    <p>
+      Esta política pode ser atualizada quando o site, os serviços ou as exigências legais
+      mudarem. A versão vigente ficará publicada nesta página, com a data de atualização no
+      início do texto. Se uma mudança passar a exigir consentimento para uma nova coleta, esse
+      consentimento será pedido antes da ativação da coleta.
+    </p>
+  </section>
+</PolicyPage>

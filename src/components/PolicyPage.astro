@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { site, whatsappLink } from "../data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  intro: string;
+  relatedHref: string;
+  relatedLabel: string;
+}
+
+const { title, description, intro, relatedHref, relatedLabel } = Astro.props;
+---
+
+<BaseLayout title={`${title} | ${site.name}`} description={description}>
+  <Header />
+  <main id="conteudo" class="legal-page">
+    <div class="wrap legal-wrap">
+      <a class="legal-back" href="/">Voltar para a página inicial</a>
+      <span class="kicker" aria-hidden="true"></span>
+      <h1>{title}</h1>
+      <p class="legal-updated">Última atualização: 11 de dezembro de 2026.</p>
+      <p class="legal-intro">{intro}</p>
+      <div class="legal-content">
+        <slot />
+      </div>
+      <div class="legal-actions">
+        <a
+          class="btn btn-orange"
+          href={whatsappLink(
+            "Olá! Tenho uma dúvida sobre privacidade e dados pessoais no site da GPT Marketing Digital.",
+          )}
+          target="_blank"
+          rel="noopener"
+        >
+          Falar sobre privacidade no WhatsApp
+        </a>
+        <a class="btn btn-dark" href={relatedHref}>{relatedLabel}</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
