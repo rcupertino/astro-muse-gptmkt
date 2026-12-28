@@ -149,15 +149,23 @@ const structuredData = {
   document.getElementById('gpt-wa-send').addEventListener('click',avancar);
   input.addEventListener('keydown',function(e){if(e.key==='Enter')avancar();});
   var iniciado=false;
-  document.getElementById('gpt-wa-btn').addEventListener('click',function(){
-    var abrir=box.style.display!=='block';
-    box.style.display=abrir?'block':'none';
-    if(abrir&&!iniciado){
+  function abrirChat(){
+    box.style.display='block';
+    if(!iniciado){
       iniciado=true;
       bolha('Olá! Sou da GPT Marketing Digital. Qual é o seu nome?');
-      setTimeout(function(){input.focus();},100);
     }
+    setTimeout(function(){if(form.style.display!=='none')input.focus();},100);
+  }
+  document.getElementById('gpt-wa-btn').addEventListener('click',function(){
+    if(box.style.display==='block'){box.style.display='none';}else{abrirChat();}
   });
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href*="wa.me/"],a[href*="api.whatsapp.com"]'):null;
+    if(!a||box.contains(a))return;
+    e.preventDefault();
+    abrirChat();
+  },true);
 })();
 </script>
     {tour360 && (
