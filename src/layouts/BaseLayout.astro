@@ -67,7 +67,6 @@ const structuredData = {
   <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <slot />
-    <!-- Widget WhatsApp guiado GPT Marketing Digital: colar antes de </body> -->
 <style is:inline>
 #gpt-wa-btn{position:fixed;right:18px;bottom:18px;width:58px;height:58px;border-radius:50%;background:#25d366;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:9999;display:flex;align-items:center;justify-content:center}
 #gpt-wa-btn svg{width:32px;height:32px;fill:#fff}
@@ -76,45 +75,88 @@ const structuredData = {
 #gpt-wa-head .logo{background:#0b0b0d;color:#fff;font-weight:800;border-radius:8px;padding:6px 8px;font-size:14px}
 #gpt-wa-head .logo span{color:#ff8a1e}
 #gpt-wa-head small{display:block;color:#c8e6c9;font-size:12px}
-#gpt-wa-body{padding:14px;background:#ece5dd}
-#gpt-wa-body .msg{background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;color:#111;margin-bottom:12px;line-height:1.45}
+#gpt-wa-body{padding:14px;background:#ece5dd;max-height:60vh;overflow-y:auto}
+#gpt-wa-body .msg{background:#fff;border-radius:10px;padding:10px 12px;font-size:14px;color:#111;margin-bottom:10px;line-height:1.45;max-width:88%}
+#gpt-wa-body .msg.me{background:#dcf8c6;margin-left:auto}
 #gpt-wa-menu{display:flex;flex-direction:column;gap:6px}
 #gpt-wa-menu a{background:#fff;color:#075e54;text-decoration:none;text-align:center;padding:10px;border-radius:10px;font-size:14px;font-weight:600;border:1px solid #d9d2c7}
 #gpt-wa-menu a:hover{background:#dcf8c6}
+#gpt-wa-form{display:flex;gap:8px;padding:10px;background:#f0f0f0}
+#gpt-wa-input{flex:1;border:1px solid #ccc;border-radius:20px;padding:10px 14px;font-size:14px;outline:none}
+#gpt-wa-send{background:#075e54;color:#fff;border:none;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:16px}
+#gpt-wa-note{font-size:11px;color:#555;padding:0 14px 10px;background:#ece5dd}
 </style>
 <button id="gpt-wa-btn" aria-label="Falar com a GPT no WhatsApp">
 <svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.3-4.4-.9-3.7-1.5-6-5.2-6.2-5.5-.2-.2-1.5-2-1.5-3.8s.9-2.7 1.3-3.1c.3-.4.7-.5 1-.5h.7c.2 0 .5-.1.8.6l1.1 2.7c.1.2.2.5 0 .8l-.5.7-.5.6c-.2.2-.4.4-.1.8.2.4 1 1.7 2.2 2.7 1.5 1.4 2.8 1.8 3.2 2 .4.2.6.2.9-.1l1.1-1.3c.3-.4.6-.3 1-.2l2.7 1.3c.4.2.7.3.8.5 0 .1 0 .8-.3 1.5z"/></svg>
 </button>
 <div id="gpt-wa-box">
   <div id="gpt-wa-head"><div class="logo">GPT<span>.</span></div><div><strong>GPT Marketing Digital</strong><small>online</small></div></div>
-  <div id="gpt-wa-body">
-    <div class="msg">Olá! Sou da GPT Marketing Digital. Como posso te ajudar?</div>
-    <nav id="gpt-wa-menu"></nav>
+  <div id="gpt-wa-body"></div>
+  <div id="gpt-wa-note">Ao continuar, você concorda em enviar seu nome e WhatsApp para a GPT responder ao contato. Veja a <a href="/politica-de-privacidade/">Política de Privacidade</a>.</div>
+  <div id="gpt-wa-form">
+    <input id="gpt-wa-input" type="text" placeholder="Escreve aqui..." autocomplete="off">
+    <button id="gpt-wa-send" aria-label="Enviar">➤</button>
   </div>
 </div>
 <script is:inline>
 (function(){
   var numero='5531986685158';
-  var opcoes=[
-    ['Perfil da Empresa no Google','Olá! Vim pelo site da GPT e quero o diagnóstico gratuito do meu perfil no Google.'],
-    ['Tour 360°','Olá! Vim pelo site da GPT e quero saber sobre fotos 360° e tour virtual para minha empresa.'],
-    ['Site de alta performance','Olá! Vim pelo site da GPT e quero um site para minha empresa.'],
-    ['Tráfego pago','Olá! Vim pelo site da GPT e quero anunciar minha empresa no Google e nas redes sociais.'],
-    ['Identidade visual','Olá! Vim pelo site da GPT e quero criar ou atualizar a identidade visual da minha empresa.'],
-    ['Conteúdo para redes sociais','Olá! Vim pelo site da GPT e quero design e conteúdo para as redes sociais da minha empresa.'],
-    ['Mais de um serviço','Olá! Vim pelo site da GPT e tenho interesse em mais de um serviço. Pode me ajudar a escolher?'],
-    ['Ainda não sei, preciso de ajuda','Olá! Vim pelo site da GPT e ainda não sei o que minha empresa precisa. Pode me ajudar com o diagnóstico gratuito?']
-  ];
-  var menu=document.getElementById('gpt-wa-menu');
-  opcoes.forEach(function(o){
-    var a=document.createElement('a');
-    a.href='https://wa.me/'+numero+'?text='+encodeURIComponent(o[1]);
-    a.target='_blank';a.rel='noopener';a.textContent=o[0];
-    menu.appendChild(a);
-  });
+  var etapa=0, nome='', fone='';
   var box=document.getElementById('gpt-wa-box');
+  var body=document.getElementById('gpt-wa-body');
+  var input=document.getElementById('gpt-wa-input');
+  var form=document.getElementById('gpt-wa-form');
+  var opcoes=[
+    ['Perfil da Empresa no Google','quero o diagnóstico gratuito do meu perfil no Google'],
+    ['Tour 360°','quero saber sobre fotos 360° e tour virtual para minha empresa'],
+    ['Site de alta performance','quero um site para minha empresa'],
+    ['Tráfego pago','quero anunciar minha empresa no Google e nas redes sociais'],
+    ['Identidade visual','quero criar ou atualizar a identidade visual da minha empresa'],
+    ['Conteúdo para redes sociais','quero design e conteúdo para as redes sociais da minha empresa'],
+    ['Mais de um serviço','tenho interesse em mais de um serviço e quero ajuda para escolher'],
+    ['Ainda não sei, preciso de ajuda','ainda não sei o que minha empresa precisa e quero ajuda com o diagnóstico gratuito']
+  ];
+  function bolha(texto,me){
+    var d=document.createElement('div');
+    d.className='msg'+(me?' me':'');d.textContent=texto;
+    body.appendChild(d);body.scrollTop=body.scrollHeight;
+  }
+  function menu(){
+    bolha('Como posso te ajudar?');
+    var nav=document.createElement('nav');nav.id='gpt-wa-menu';
+    opcoes.forEach(function(o){
+      var a=document.createElement('a');
+      var texto='Olá! Sou '+nome+'. Vim pelo site da GPT e '+o[1]+'. Meu WhatsApp é '+fone+'.';
+      a.href='https://wa.me/'+numero+'?text='+encodeURIComponent(texto);
+      a.target='_blank';a.rel='noopener';a.textContent=o[0];
+      nav.appendChild(a);
+    });
+    body.appendChild(nav);body.scrollTop=body.scrollHeight;
+    form.style.display='none';
+  }
+  function avancar(){
+    var v=input.value.trim();if(!v)return;
+    bolha(v,true);input.value='';
+    if(etapa===0){
+      nome=v;etapa=1;
+      setTimeout(function(){bolha('Prazer, '+nome.split(' ')[0]+'! Qual é o seu WhatsApp, com DDD?');input.placeholder='(31) 90000-0000';input.type='tel';input.focus();},350);
+    }else if(etapa===1){
+      if(v.replace(/\D/g,'').length<10){setTimeout(function(){bolha('Confere o número para mim? Preciso do DDD + número, por exemplo (31) 90000-0000.');},350);return;}
+      fone=v;etapa=2;
+      setTimeout(menu,350);
+    }
+  }
+  document.getElementById('gpt-wa-send').addEventListener('click',avancar);
+  input.addEventListener('keydown',function(e){if(e.key==='Enter')avancar();});
+  var iniciado=false;
   document.getElementById('gpt-wa-btn').addEventListener('click',function(){
-    box.style.display=(box.style.display==='block')?'none':'block';
+    var abrir=box.style.display!=='block';
+    box.style.display=abrir?'block':'none';
+    if(abrir&&!iniciado){
+      iniciado=true;
+      bolha('Olá! Sou da GPT Marketing Digital. Qual é o seu nome?');
+      setTimeout(function(){input.focus();},100);
+    }
   });
 })();
 </script>
