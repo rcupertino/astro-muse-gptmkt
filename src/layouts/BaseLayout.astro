@@ -101,7 +101,8 @@ const structuredData = {
 <script is:inline>
 (function(){
   var numero='5531986685158';
-  var etapa=0, nome='', fone='';
+  var leadUrl='https://script.google.com/macros/s/AKfycbxx-dm5hUVC3KuZddCeCH-5fx9PfMkAgxVHLMZ29f_owSa_-x36_79ctMRsCDgRH_fq/exec';
+  var etapa=0, nome='', fone='', leadEnviado=false;
   var box=document.getElementById('gpt-wa-box');
   var body=document.getElementById('gpt-wa-body');
   var input=document.getElementById('gpt-wa-input');
@@ -116,6 +117,16 @@ const structuredData = {
     ['Mais de um serviço','tenho interesse em mais de um serviço e quero ajuda para escolher'],
     ['Ainda não sei, preciso de ajuda','ainda não sei o que minha empresa precisa e quero ajuda com o diagnóstico gratuito']
   ];
+  function enviarLead(servico){
+    try{
+      var dados=new URLSearchParams();
+      dados.append('nome',nome);
+      dados.append('whatsapp',fone);
+      dados.append('servico',servico);
+      dados.append('pagina',location.pathname);
+      fetch(leadUrl,{method:'POST',mode:'no-cors',body:dados}).catch(function(){});
+    }catch(e){}
+  }
   function bolha(texto,me){
     var d=document.createElement('div');
     d.className='msg'+(me?' me':'');d.textContent=texto;
@@ -129,6 +140,7 @@ const structuredData = {
       var texto='Olá! Sou '+nome+'. Vim pelo site da GPT e '+o[1]+'. Meu WhatsApp é '+fone+'.';
       a.href='https://wa.me/'+numero+'?text='+encodeURIComponent(texto);
       a.target='_blank';a.rel='noopener';a.textContent=o[0];
+      a.addEventListener('click',function(){enviarLead(o[0]);});
       nav.appendChild(a);
     });
     body.appendChild(nav);body.scrollTop=body.scrollHeight;
@@ -143,6 +155,7 @@ const structuredData = {
     }else if(etapa===1){
       if(v.replace(/\D/g,'').length<10){setTimeout(function(){bolha('Confere o número para mim? Preciso do DDD + número, por exemplo (31) 90000-0000.');},350);return;}
       fone=v;etapa=2;
+      if(!leadEnviado){leadEnviado=true;enviarLead('Ainda escolhendo');}
       setTimeout(menu,350);
     }
   }
